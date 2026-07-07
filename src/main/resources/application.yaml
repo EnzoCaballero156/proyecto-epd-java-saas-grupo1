@@ -1,3 +1,12 @@
 spring:
   application:
     name: saas-libros
+  datasource:
+    url: jdbc:mysql://localhost:3306/bd_saas_libros
+    username: root
+    password: Zetita12$
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true

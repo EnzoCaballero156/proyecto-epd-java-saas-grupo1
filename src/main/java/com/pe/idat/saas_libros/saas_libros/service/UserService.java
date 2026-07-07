@@ -3,63 +3,75 @@ package com.pe.idat.saas_libros.saas_libros.service;
 import com.pe.idat.saas_libros.saas_libros.dto.EditarUsuarioDTO;
 import com.pe.idat.saas_libros.saas_libros.dto.LoginDTO;
 import com.pe.idat.saas_libros.saas_libros.entity.User;
+import com.pe.idat.saas_libros.saas_libros.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class UserService {
-    private final List<User> listaUsuarios = new ArrayList<>();
 
-    public UserService() {
-        listaUsuarios.add(new User(1L, "Emp1", "emp1@hotmail.com", "abc123", "Perú", "15298351"));
-        listaUsuarios.add(new User(2L, "Emp2", "emp2@gmail.com", "321cba", "Bolivia", "981092512"));
-        listaUsuarios.add(new User(3L, "Emp3", "emp3@outlook.com", "231def", "Ecuador", "09824811"));
-        listaUsuarios.add(new User(4L, "Emp4", "emp4@idat.pe", "401gfh", "México", "419825016"));
+    private final UserRepository userRepository;
+
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
     }
 
     public List<User> obtenerUsuarios() {
-        return listaUsuarios;
+        return userRepository.findAll();
     }
 
     public User obtenerUsuarioPorID(Long id) {
-        return listaUsuarios.stream()
-                .filter(user -> user.getId().equals(id))
-                .findFirst().orElse(null);
+        return userRepository.findById(id).orElse(null);
     }
 
     public User registrarUsuario(User user) {
-        listaUsuarios.add(user);
-        return user;
+        return userRepository.save(user);
     }
 
     public User autenticar(LoginDTO dto) {
-        return listaUsuarios.stream()
-                .filter(user -> user.getEmail().equals(dto.getEmail())
-                        && user.getPassword().equals(dto.getPassword())
-                        && user.getPais().equals(dto.getPais()))
-                .findFirst().orElse(null);
+
+        User user = userRepository.findByEmail(dto.getEmail()).orElse(null);
+
+        if(user == null){
+            return null;
+        }
+
+        if(user.getPassword().equals(dto.getPassword())
+                && user.getPais().equals(dto.getPais())){
+            return user;
+        }
+
+        return null;
     }
 
     public User editarUsuario(Long id, EditarUsuarioDTO dto) {
-        User usuarioEncontrado = obtenerUsuarioPorID(id);
-        if (usuarioEncontrado == null) return null;
 
-        usuarioEncontrado.setNombre(dto.getNombre());
-        usuarioEncontrado.setEmail(dto.getEmail());
-        usuarioEncontrado.setPassword(dto.getPassword());
-        usuarioEncontrado.setPais(dto.getPais());
-        usuarioEncontrado.setTelefono(dto.getTelefono());
+        User usuario = userRepository.findById(id).orElse(null);
 
-        return usuarioEncontrado;
+        if(usuario == null){
+            return null;
+        }
+
+        usuario.setNombre(dto.getNombre());
+        usuario.setEmail(dto.getEmail());
+        usuario.setPassword(dto.getPassword());
+        usuario.setPais(dto.getPais());
+        usuario.setTelefono(dto.getTelefono());
+
+        return userRepository.save(usuario);
+
     }
 
-    public boolean eliminarUsuario(Long id) {
-        User usuarioEncontrado = obtenerUsuarioPorID(id);
-        if (usuarioEncontrado == null) return false;
+    public boolean eliminarUsuario(Long id){
 
-        listaUsuarios.remove(usuarioEncontrado);
+        if(!userRepository.existsById(id)){
+            return false;
+        }
+
+        userRepository.deleteById(id);
+
         return true;
     }
+
 }

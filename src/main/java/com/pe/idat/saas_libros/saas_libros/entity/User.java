@@ -1,15 +1,32 @@
 package com.pe.idat.saas_libros.saas_libros.entity;
-
+import  jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "USUARIO")
 public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "NOMBRE", nullable = false,length = 100)
     private String nombre;
+
+    @Column(name = "EMAIL", nullable = false,unique = true, length = 100)
     private String email;
+
+    @Column(name = "PASSWORD", nullable = false,length = 100)
     private String password;
+
+    @Column (name = "PAIS", length = 100)
     private String pais;
+
+    @Column (name = "TELEFONO", length = 20)
     private String telefono;
+
+    @OneToMany
     private List<Libro> catalogo = new ArrayList<>();
 
     public User() {

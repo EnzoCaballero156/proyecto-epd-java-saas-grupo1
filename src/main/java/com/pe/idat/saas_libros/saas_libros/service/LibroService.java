@@ -2,68 +2,72 @@ package com.pe.idat.saas_libros.saas_libros.service;
 
 import com.pe.idat.saas_libros.saas_libros.dto.EditarLibroDTO;
 import com.pe.idat.saas_libros.saas_libros.entity.Libro;
-import com.pe.idat.saas_libros.saas_libros.entity.User;
+import com.pe.idat.saas_libros.saas_libros.repository.LibroRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class LibroService {
-    private final List<Libro> listaLibros = new ArrayList<>();
+
+    private final LibroRepository libroRepository;
     private final UserService userService;
 
-    public LibroService(UserService userService) {
+    public LibroService(LibroRepository libroRepository, UserService userService) {
+        this.libroRepository = libroRepository;
         this.userService = userService;
     }
 
     public List<Libro> obtenerLibros() {
-        return listaLibros;
+        return libroRepository.findAll();
     }
 
     public Libro obtenerLibroPorID(Long id) {
-        return listaLibros.stream()
-                .filter(libro -> libro.getId().equals(id))
-                .findFirst().orElse(null);
+        return libroRepository.findById(id).orElse(null);
     }
 
     public List<Libro> obtenerCatalogo(Long usuarioID) {
-        User usuarioEncontrado = userService.obtenerUsuarioPorID(usuarioID);
-        if (usuarioEncontrado == null) return null;
-        return usuarioEncontrado.getCatalogo();
+        return libroRepository.findAll()
+                .stream()
+                .filter(libro -> libro.getUsuarioID().equals(usuarioID))
+                .toList();
     }
 
     public Libro registrarLibro(Libro libro) {
-        User usuarioEncontrado = userService.obtenerUsuarioPorID(libro.getUsuarioID());
-        if (usuarioEncontrado == null) return null;
 
-        listaLibros.add(libro);
-        usuarioEncontrado.getCatalogo().add(libro);
-        return libro;
+        if (userService.obtenerUsuarioPorID(libro.getUsuarioID()) == null) {
+            return null;
+        }
+
+        return libroRepository.save(libro);
     }
 
     public Libro editarLibro(Long id, EditarLibroDTO dto) {
-        Libro libroEncontrado = obtenerLibroPorID(id);
-        if (libroEncontrado == null) return null;
 
-        libroEncontrado.setTitulo(dto.getTitulo());
-        libroEncontrado.setDescripcion(dto.getDescripcion());
-        libroEncontrado.setAutor(dto.getAutor());
-        libroEncontrado.setGenero(dto.getGenero());
-        libroEncontrado.setAño(dto.getAño());
-        libroEncontrado.setPrecio(dto.getPrecio());
-        libroEncontrado.setStock(dto.getStock());
+        Libro libro = libroRepository.findById(id).orElse(null);
 
-        return libroEncontrado;
+        if (libro == null) {
+            return null;
+        }
+
+        libro.setTitulo(dto.getTitulo());
+        libro.setDescripcion(dto.getDescripcion());
+        libro.setAutor(dto.getAutor());
+        libro.setGenero(dto.getGenero());
+        libro.setAño(dto.getAño());
+        libro.setPrecio(dto.getPrecio());
+        libro.setStock(dto.getStock());
+
+        return libroRepository.save(libro);
     }
 
     public boolean eliminarLibro(Long id) {
-        Libro libroEncontrado = obtenerLibroPorID(id);
-        if (libroEncontrado == null) return false;
 
-        User usuario = userService.obtenerUsuarioPorID(libroEncontrado.getUsuarioID());
-        usuario.getCatalogo().remove(libroEncontrado);
-        listaLibros.remove(libroEncontrado);
+        if (!libroRepository.existsById(id)) {
+            return false;
+        }
+
+        libroRepository.deleteById(id);
         return true;
     }
 }
