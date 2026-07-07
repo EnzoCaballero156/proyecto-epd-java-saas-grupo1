@@ -1,7 +1,9 @@
 package com.pe.idat.saas_libros.saas_libros.service;
 
-import com.pe.idat.saas_libros.saas_libros.dto.EditarLibroDTO;
+import com.pe.idat.saas_libros.saas_libros.request.EditarLibroRequest;
+import com.pe.idat.saas_libros.saas_libros.request.RegistrarLibroRequest;
 import com.pe.idat.saas_libros.saas_libros.entity.Libro;
+import com.pe.idat.saas_libros.saas_libros.entity.User;
 import com.pe.idat.saas_libros.saas_libros.repository.LibroRepository;
 import org.springframework.stereotype.Service;
 
@@ -29,20 +31,29 @@ public class LibroService {
     public List<Libro> obtenerCatalogo(Long usuarioID) {
         return libroRepository.findAll()
                 .stream()
-                .filter(libro -> libro.getUsuarioID().equals(usuarioID))
+                .filter(libro -> libro.getUsuario().getId().equals(usuarioID))
                 .toList();
     }
 
-    public Libro registrarLibro(Libro libro) {
+    public Libro registrarLibro(RegistrarLibroRequest request) {
+        User user = userService.obtenerUsuarioPorID(request.getUsuarioID());
+        if (user == null) return null;
 
-        if (userService.obtenerUsuarioPorID(libro.getUsuarioID()) == null) {
-            return null;
-        }
+        Libro libro = new Libro(
+                request.getStock(),
+                request.getPrecio(),
+                request.getAño(),
+                request.getGenero(),
+                request.getAutor(),
+                request.getDescripcion(),
+                request.getTitulo(),
+                user
+        );
 
         return libroRepository.save(libro);
     }
 
-    public Libro editarLibro(Long id, EditarLibroDTO dto) {
+    public Libro editarLibro(Long id, EditarLibroRequest dto) {
 
         Libro libro = libroRepository.findById(id).orElse(null);
 

@@ -1,7 +1,7 @@
 package com.pe.idat.saas_libros.saas_libros.service;
 
-import com.pe.idat.saas_libros.saas_libros.dto.EditarUsuarioDTO;
-import com.pe.idat.saas_libros.saas_libros.dto.LoginDTO;
+import com.pe.idat.saas_libros.saas_libros.request.EditarUsuarioRequest;
+import com.pe.idat.saas_libros.saas_libros.request.LoginRequest;
 import com.pe.idat.saas_libros.saas_libros.entity.User;
 import com.pe.idat.saas_libros.saas_libros.repository.UserRepository;
 import org.springframework.stereotype.Service;
@@ -29,23 +29,23 @@ public class UserService {
         return userRepository.save(user);
     }
 
-    public User autenticar(LoginDTO dto) {
+    public User autenticar(LoginRequest request) {
 
-        User user = userRepository.findByEmail(dto.getEmail()).orElse(null);
+        User user = userRepository.findByEmail(request.getEmail()).orElse(null);
 
         if(user == null){
             return null;
         }
 
-        if(user.getPassword().equals(dto.getPassword())
-                && user.getPais().equals(dto.getPais())){
+        if(user.getPassword().equals(request.getPassword())
+                && user.getPais().equals(request.getPais())){
             return user;
         }
 
         return null;
     }
 
-    public User editarUsuario(Long id, EditarUsuarioDTO dto) {
+    public User editarUsuario(Long id, EditarUsuarioRequest request) {
 
         User usuario = userRepository.findById(id).orElse(null);
 
@@ -53,24 +53,22 @@ public class UserService {
             return null;
         }
 
-        usuario.setNombre(dto.getNombre());
-        usuario.setEmail(dto.getEmail());
-        usuario.setPassword(dto.getPassword());
-        usuario.setPais(dto.getPais());
-        usuario.setTelefono(dto.getTelefono());
+        usuario.setNombre(request.getNombre());
+        usuario.setEmail(request.getEmail());
+        usuario.setPassword(request.getPassword());
+        usuario.setPais(request.getPais());
+        usuario.setTelefono(request.getTelefono());
 
         return userRepository.save(usuario);
 
     }
 
     public boolean eliminarUsuario(Long id){
-
         if(!userRepository.existsById(id)){
             return false;
         }
 
         userRepository.deleteById(id);
-
         return true;
     }
 

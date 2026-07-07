@@ -1,5 +1,6 @@
 package com.pe.idat.saas_libros.saas_libros.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
@@ -9,8 +10,10 @@ public class Libro {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "USUARIO_ID")
-    private Long usuarioID;
+    @ManyToOne
+    @JoinColumn(name = "USUARIO_ID")
+    @JsonBackReference
+    private User usuario;
 
     @Column(name = "TITULO", nullable = false, length = 150)
     private String titulo;
@@ -36,7 +39,7 @@ public class Libro {
     public Libro(){
     }
 
-    public Libro(Integer stock, Double precio, String año, String genero, String autor, String descripcion, String titulo, Long usuarioID, Long id) {
+    public Libro(Integer stock, Double precio, String año, String genero, String autor, String descripcion, String titulo, User usuario) {
         this.stock = stock;
         this.precio = precio;
         this.año = año;
@@ -44,17 +47,18 @@ public class Libro {
         this.autor = autor;
         this.descripcion = descripcion;
         this.titulo = titulo;
-        this.usuarioID = usuarioID;
-        this.id = id;
+        this.usuario = usuario;
     }
 
     public Long getId() {
         return id;
     }
 
-    public Long getUsuarioID() {
-        return usuarioID;
+    public User getUsuario() {
+        return usuario;
     }
+
+    public void setUsuario(User usuario) { this.usuario = usuario; }
 
     public String getTitulo() {
         return titulo;

@@ -26,7 +26,7 @@ public class User {
     @Column (name = "TELEFONO", length = 20)
     private String telefono;
 
-    @OneToMany
+    @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Libro> catalogo = new ArrayList<>();
 
     public User() {

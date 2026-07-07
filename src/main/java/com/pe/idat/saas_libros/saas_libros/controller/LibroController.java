@@ -1,7 +1,7 @@
 package com.pe.idat.saas_libros.saas_libros.controller;
 
-import com.pe.idat.saas_libros.saas_libros.dto.EditarLibroDTO;
-import com.pe.idat.saas_libros.saas_libros.entity.Libro;
+import com.pe.idat.saas_libros.saas_libros.request.EditarLibroRequest;
+import com.pe.idat.saas_libros.saas_libros.request.RegistrarLibroRequest;
 import com.pe.idat.saas_libros.saas_libros.service.LibroService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -31,13 +31,13 @@ public class LibroController {
     }
 
     @PostMapping("/publicar")
-    public ResponseEntity<Object> registrarLibro(@RequestBody Libro libro) {
-        return ResponseEntity.ok(libroService.registrarLibro(libro));
+    public ResponseEntity<Object> registrarLibro(@RequestBody RegistrarLibroRequest request) {
+        return ResponseEntity.ok(libroService.registrarLibro(request));
     }
 
     @PutMapping("/editar/{id}")
-    public ResponseEntity<Object> editarLibro(@PathVariable Long id, @RequestBody EditarLibroDTO dto) {
-        return ResponseEntity.ok(libroService.editarLibro(id, dto));
+    public ResponseEntity<Object> editarLibro(@PathVariable Long id, @RequestBody EditarLibroRequest request) {
+        return ResponseEntity.ok(libroService.editarLibro(id, request));
     }
 
     @DeleteMapping("/eliminar/{id}")

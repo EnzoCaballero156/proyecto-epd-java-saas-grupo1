@@ -1,6 +1,6 @@
 package com.pe.idat.saas_libros.saas_libros.controller;
 
-import com.pe.idat.saas_libros.saas_libros.dto.LoginDTO;
+import com.pe.idat.saas_libros.saas_libros.request.LoginRequest;
 import com.pe.idat.saas_libros.saas_libros.entity.User;
 import com.pe.idat.saas_libros.saas_libros.service.UserService;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +21,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Object> iniciarSesion(@RequestBody LoginDTO dto) {
-        return ResponseEntity.ok(userService.autenticar(dto));
+    public ResponseEntity<Object> iniciarSesion(@RequestBody LoginRequest request) {
+        return ResponseEntity.ok(userService.autenticar(request));
     }
 }
