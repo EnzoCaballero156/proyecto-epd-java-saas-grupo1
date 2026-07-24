@@ -32,8 +32,8 @@ Ante este escenario, se determina la necesidad imperativa de diseñar e implemen
 2. Una vez instalado, crear un nuevo servidor, de nombre localhost y una contraseña propia.
 3. Realizar la consulta de creación de base de datos:
 ```sql
-CREATE DATABASE bd_saas_libros
-USE bd_saas_libros
+CREATE DATABASE bd_saas_libros;
+USE bd_saas_libros;
 ```
 4. Clonar el repositorio de GitHub, desde el último branch (feature/version5).
 ```bash
