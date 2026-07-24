@@ -33,8 +33,7 @@ public class User {
 
     }
 
-    public User(Long id, String nombre, String email, String password, String pais, String telefono) {
-        this.id = id;
+    public User(String nombre, String email, String password, String pais, String telefono) {
         this.nombre = nombre;
         this.email = email;
         this.password = password;

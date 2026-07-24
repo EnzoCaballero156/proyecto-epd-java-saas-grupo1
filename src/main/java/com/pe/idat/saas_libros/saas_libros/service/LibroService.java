@@ -53,7 +53,7 @@ public class LibroService {
         return libroRepository.save(libro);
     }
 
-    public Libro editarLibro(Long id, EditarLibroRequest dto) {
+    public Libro editarLibro(Long id, EditarLibroRequest request) {
 
         Libro libro = libroRepository.findById(id).orElse(null);
 
@@ -61,13 +61,13 @@ public class LibroService {
             return null;
         }
 
-        libro.setTitulo(dto.getTitulo());
-        libro.setDescripcion(dto.getDescripcion());
-        libro.setAutor(dto.getAutor());
-        libro.setGenero(dto.getGenero());
-        libro.setAño(dto.getAño());
-        libro.setPrecio(dto.getPrecio());
-        libro.setStock(dto.getStock());
+        libro.setTitulo(request.getTitulo());
+        libro.setDescripcion(request.getDescripcion());
+        libro.setAutor(request.getAutor());
+        libro.setGenero(request.getGenero());
+        libro.setAño(request.getAño());
+        libro.setPrecio(request.getPrecio());
+        libro.setStock(request.getStock());
 
         return libroRepository.save(libro);
     }
