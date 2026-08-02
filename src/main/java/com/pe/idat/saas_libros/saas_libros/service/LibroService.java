@@ -1,9 +1,9 @@
 package com.pe.idat.saas_libros.saas_libros.service;
 
+import com.pe.idat.saas_libros.saas_libros.entity.Usuario;
 import com.pe.idat.saas_libros.saas_libros.request.EditarLibroRequest;
 import com.pe.idat.saas_libros.saas_libros.request.RegistrarLibroRequest;
 import com.pe.idat.saas_libros.saas_libros.entity.Libro;
-import com.pe.idat.saas_libros.saas_libros.entity.User;
 import com.pe.idat.saas_libros.saas_libros.repository.LibroRepository;
 import org.springframework.stereotype.Service;
 
@@ -13,11 +13,11 @@ import java.util.List;
 public class LibroService {
 
     private final LibroRepository libroRepository;
-    private final UserService userService;
+    private final UsuarioService usuarioService;
 
-    public LibroService(LibroRepository libroRepository, UserService userService) {
+    public LibroService(LibroRepository libroRepository, UsuarioService usuarioService) {
         this.libroRepository = libroRepository;
-        this.userService = userService;
+        this.usuarioService = usuarioService;
     }
 
     public List<Libro> obtenerLibros() {
@@ -36,8 +36,8 @@ public class LibroService {
     }
 
     public Libro registrarLibro(RegistrarLibroRequest request) {
-        User user = userService.obtenerUsuarioPorID(request.getUsuarioID());
-        if (user == null) return null;
+        Usuario usuario = usuarioService.obtenerUsuarioPorID(request.getUsuarioID());
+        if (usuario == null) return null;
 
         Libro libro = new Libro(
                 request.getStock(),
@@ -47,7 +47,7 @@ public class LibroService {
                 request.getAutor(),
                 request.getDescripcion(),
                 request.getTitulo(),
-                user
+                usuario
         );
 
         return libroRepository.save(libro);

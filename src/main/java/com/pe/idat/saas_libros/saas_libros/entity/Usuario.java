@@ -1,0 +1,68 @@
+package com.pe.idat.saas_libros.saas_libros.entity;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import  jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "USUARIO")
+public class Usuario {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @OneToOne
+    @JoinColumn(name = "PERSONA_ID")
+    @JsonBackReference
+    private Persona persona;
+
+    @OneToOne
+    @JoinColumn(name = "BIBLIOTECA_ID")
+    @JsonBackReference
+    private Biblioteca biblioteca;
+
+    @Column(name = "CONTRASENIA", nullable = false, length = 100)
+    private String contrasenia;
+
+    public Usuario() {
+
+    }
+
+    public Usuario(Persona persona, Biblioteca biblioteca, String contrasenia) {
+        this.persona = persona;
+        this.biblioteca = biblioteca;
+        this.contrasenia = contrasenia;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Persona getPersona() {
+        return persona;
+    }
+
+    public void setPersona(Persona persona) {
+        this.persona = persona;
+    }
+
+    public Biblioteca getBiblioteca() {
+        return biblioteca;
+    }
+
+    public void setBiblioteca(Biblioteca biblioteca) {
+        this.biblioteca = biblioteca;
+    }
+
+    public String getContrasenia() {
+        return contrasenia;
+    }
+
+    public void setContrasenia(String contrasenia) {
+        this.contrasenia = contrasenia;
+    }
+}

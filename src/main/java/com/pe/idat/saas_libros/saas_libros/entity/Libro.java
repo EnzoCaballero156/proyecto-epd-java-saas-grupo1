@@ -11,93 +11,50 @@ public class Libro {
     private Long id;
 
     @ManyToOne
-    @JoinColumn(name = "USUARIO_ID")
+    @JoinColumn(name = "AUTOR_ID")
     @JsonBackReference
-    private User usuario;
-
-    @Column(name = "TITULO", nullable = false, length = 150)
-    private String titulo;
-
-    @Column(name = "DESCRIPCION", length = 500)
-    private String descripcion;
-
-    @Column(name = "AUTOR", nullable = false, length = 100)
-    private String autor;
-
-    @Column(name = "GENERO", length = 100)
-    private String genero;
+    private Autor autor;
 
     @Column(name = "ANIO", length = 4)
-    private String año;
+    private String anio;
 
     @Column(name = "PRECIO")
     private Double precio;
 
-    @Column(name = "STOCK")
-    private Integer stock;
+    @Column(name = "TITULO", nullable = false, length = 150)
+    private String titulo;
 
-    public Libro(){
-    }
+    public Libro() {}
 
-    public Libro(Integer stock, Double precio, String año, String genero, String autor, String descripcion, String titulo, User usuario) {
-        this.stock = stock;
-        this.precio = precio;
-        this.año = año;
-        this.genero = genero;
+    public Libro(Autor autor, String anio, Double precio, String titulo) {
         this.autor = autor;
-        this.descripcion = descripcion;
+        this.anio = anio;
+        this.precio = precio;
         this.titulo = titulo;
-        this.usuario = usuario;
     }
 
     public Long getId() {
         return id;
     }
 
-    public User getUsuario() {
-        return usuario;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public void setUsuario(User usuario) { this.usuario = usuario; }
-
-    public String getTitulo() {
-        return titulo;
-    }
-
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
-    }
-
-    public String getDescripcion() {
-        return descripcion;
-    }
-
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
-
-    public String getAutor() {
+    public Autor getAutor() {
         return autor;
     }
 
-    public void setAutor(String autor) {
+    public void setAutor(Autor autor) {
         this.autor = autor;
     }
 
-    public String getGenero() {
-        return genero;
+    public String getAnio() {
+        return anio;
     }
 
-    public void setGenero(String genero) {
-        this.genero = genero;
-    }
-
-    public String getAño() {
-        return año;
-    }
-
-    public void setAño(String año) {
-        this.año = año;
+    public void setAnio(String anio) {
+        this.anio = anio;
     }
 
     public Double getPrecio() {
@@ -108,12 +65,11 @@ public class Libro {
         this.precio = precio;
     }
 
-    public Integer getStock() {
-        return stock;
+    public String getTitulo() {
+        return titulo;
     }
 
-    public void setStock(Integer stock) {
-        if (stock == null) { this.stock = 0; return; }
-        this.stock = stock;
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
     }
 }

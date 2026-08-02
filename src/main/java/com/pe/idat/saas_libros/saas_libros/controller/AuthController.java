@@ -1,27 +1,27 @@
 package com.pe.idat.saas_libros.saas_libros.controller;
 
+import com.pe.idat.saas_libros.saas_libros.entity.Usuario;
 import com.pe.idat.saas_libros.saas_libros.request.LoginRequest;
-import com.pe.idat.saas_libros.saas_libros.entity.User;
-import com.pe.idat.saas_libros.saas_libros.service.UserService;
+import com.pe.idat.saas_libros.saas_libros.service.UsuarioService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(value = "/auth")
 public class AuthController {
-    private final UserService userService;
+    private final UsuarioService usuarioService;
 
-    public AuthController(UserService userService) {
-        this.userService = userService;
+    public AuthController(UsuarioService usuarioService) {
+        this.usuarioService = usuarioService;
     }
 
     @PostMapping("/register")
-    public ResponseEntity<Object> registrarUsuario(@RequestBody User user) {
-        return ResponseEntity.ok(userService.registrarUsuario(user));
+    public ResponseEntity<Object> registrarUsuario(@RequestBody Usuario usuario) {
+        return ResponseEntity.ok(usuarioService.registrarUsuario(usuario));
     }
 
     @PostMapping("/login")
     public ResponseEntity<Object> iniciarSesion(@RequestBody LoginRequest request) {
-        return ResponseEntity.ok(userService.autenticar(request));
+        return ResponseEntity.ok(usuarioService.autenticar(request));
     }
 }
