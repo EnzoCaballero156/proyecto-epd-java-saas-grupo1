@@ -14,9 +14,15 @@ public class Ubicacion {
     private Long id;
 
     @ManyToOne
-    @JoinColumn(name = "DISTRITO_ID")
+    @JoinColumn(name = "PAIS_ID")
     @JsonBackReference
-    private Distrito distrito;
+    private Pais pais;
+
+    @Column(name = "DEPARTAMENTO", nullable = false, length = 200)
+    private String departamento;
+
+    @Column(name = "DISTRITO", nullable = false, length = 200)
+    private String distrito;
 
     @Column(name = "REFERENCIAS", nullable = false, unique = true)
     private String referencias;
@@ -24,16 +30,34 @@ public class Ubicacion {
     @OneToMany(mappedBy = "ubicacion", cascade = CascadeType.ALL)
     private List<Persona> personas = new ArrayList<>();
 
-    public Ubicacion(Distrito distrito, String referencias) {
+    public Ubicacion(Pais pais, String departamento, String distrito, String referencias) {
+        this.pais = pais;
+        this.departamento = departamento;
         this.distrito = distrito;
         this.referencias = referencias;
     }
 
-    public Distrito getDistrito() {
+    public Pais getPais() {
+        return pais;
+    }
+
+    public void setPais(Pais pais) {
+        this.pais = pais;
+    }
+
+    public String getDepartamento() {
+        return departamento;
+    }
+
+    public void setDepartamento(String departamento) {
+        this.departamento = departamento;
+    }
+
+    public String getDistrito() {
         return distrito;
     }
 
-    public void setDistrito(Distrito distrito) {
+    public void setDistrito(String distrito) {
         this.distrito = distrito;
     }
 

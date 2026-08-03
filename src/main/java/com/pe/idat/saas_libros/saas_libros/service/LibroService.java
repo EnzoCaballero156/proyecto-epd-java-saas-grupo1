@@ -15,6 +15,7 @@ public class LibroService {
     private final LibroRepository libroRepository;
     private final BibliotecaRepository bibliotecaRepository;
     private final BibliotecaLibroRepository bibliotecaLibroRepository;
+    private final InventarioService inventarioService;
     private final AutorRepository autorRepository;
     private final GeneroRepository generoRepository;
 
@@ -22,12 +23,14 @@ public class LibroService {
             LibroRepository libroRepository,
             BibliotecaRepository bibliotecaRepository,
             BibliotecaLibroRepository bibliotecaLibroRepository,
+            InventarioService inventarioService,
             AutorRepository autorRepository,
             GeneroRepository generoRepository
     ) {
         this.libroRepository = libroRepository;
         this.bibliotecaRepository = bibliotecaRepository;
         this.bibliotecaLibroRepository = bibliotecaLibroRepository;
+        this.inventarioService = inventarioService;
         this.autorRepository = autorRepository;
         this.generoRepository = generoRepository;
     }
@@ -38,13 +41,6 @@ public class LibroService {
 
     public Libro obtenerLibroPorID(Long id) {
         return libroRepository.findById(id).orElse(null);
-    }
-
-    public List<BibliotecaLibro> obtenerCatalogo(Long bibliotecaID) {
-        return bibliotecaLibroRepository.findAll()
-                .stream()
-                .filter(catalogo -> catalogo.getBiblioteca().getId().equals(bibliotecaID))
-                .toList();
     }
 
     public Libro registrarLibro(RegistrarLibroRequest request) {
@@ -62,38 +58,23 @@ public class LibroService {
 
         for (Long generoID : request.getGeneros()) {
             Genero genero = generoRepository.findById(generoID)
-                    .orElseThrow(() -> new RuntimeException("Genero no encontrado."));
-
+                    .orElseThrow(() -> new RuntimeException("Género no encontrado."));
             libro.getGeneros().add(genero);
         }
 
         Libro libroGuardado = libroRepository.save(libro);
-
-        BibliotecaLibro inventario = new BibliotecaLibro(
-                biblioteca,
-                libroGuardado,
-                request.getStock()
-        );
-
-        bibliotecaLibroRepository.save(inventario);
+        inventarioService.registrarInventario(biblioteca, libroGuardado, request.getStock());
         return libroGuardado;
     }
 
     public BibliotecaLibro editarLibro(Long id, EditarLibroRequest request) {
-        BibliotecaLibro inventario = bibliotecaLibroRepository
-                .findByBibliotecaIdAndLibroId(request.getBibliotecaID(), id)
-                .orElseThrow(() -> new RuntimeException("No autorizado."));
-
+        BibliotecaLibro inventario = inventarioService.obtenerRegistroPorBibliotecaIdYLibroId(request.getBibliotecaID(), id);
         inventario.setStock(request.getStock());
-
         return bibliotecaLibroRepository.save(inventario);
     }
 
     public boolean eliminarLibro(Long id, Long bibliotecaID) {
-        BibliotecaLibro inventario = bibliotecaLibroRepository
-                .findByBibliotecaIdAndLibroId(bibliotecaID, id)
-                .orElseThrow(() -> new RuntimeException("No autorizado."));
-
+        BibliotecaLibro inventario = inventarioService.obtenerRegistroPorBibliotecaIdYLibroId(bibliotecaID, id);
         bibliotecaLibroRepository.delete(inventario);
         return true;
     }

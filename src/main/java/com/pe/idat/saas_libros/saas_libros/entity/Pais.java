@@ -16,7 +16,7 @@ public class Pais {
     private String nombre;
 
     @OneToMany(mappedBy = "pais", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Departamento> departamentos = new ArrayList<>();
+    private List<Ubicacion> ubicaciones = new ArrayList<>();
 
     @OneToMany(mappedBy = "pais", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Autor> autores = new ArrayList<>();
@@ -45,8 +45,8 @@ public class Pais {
         this.nombre = nombre;
     }
 
-    public List<Departamento> getDepartamentos() {
-        return departamentos;
+    public List<Ubicacion> getUbicaciones() {
+        return ubicaciones;
     }
 
     public List<Autor> getAutores() {
