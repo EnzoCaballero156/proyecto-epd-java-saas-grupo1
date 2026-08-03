@@ -1,23 +1,41 @@
 package com.pe.idat.saas_libros.saas_libros.service;
 
-import com.pe.idat.saas_libros.saas_libros.entity.Usuario;
+import com.pe.idat.saas_libros.saas_libros.entity.*;
+import com.pe.idat.saas_libros.saas_libros.repository.*;
 import com.pe.idat.saas_libros.saas_libros.request.EditarLibroRequest;
 import com.pe.idat.saas_libros.saas_libros.request.RegistrarLibroRequest;
-import com.pe.idat.saas_libros.saas_libros.entity.Libro;
-import com.pe.idat.saas_libros.saas_libros.repository.LibroRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class LibroService {
 
     private final LibroRepository libroRepository;
+    private final BibliotecaRepository bibliotecaRepository;
     private final UsuarioService usuarioService;
+    private final BibliotecaLibroRepository bibliotecaLibroRepository;
+    private final AutorRepository autorRepository;
+    private final PaisRepository paisRepository;
+    private final GeneroRepository generoRepository;
 
-    public LibroService(LibroRepository libroRepository, UsuarioService usuarioService) {
+    public LibroService(
+            LibroRepository libroRepository,
+            BibliotecaRepository bibliotecaRepository,
+            UsuarioService usuarioService,
+            BibliotecaLibroRepository bibliotecaLibroRepository,
+            AutorRepository autorRepository,
+            PaisRepository paisRepository,
+            GeneroRepository generoRepository
+    ) {
         this.libroRepository = libroRepository;
+        this.bibliotecaRepository = bibliotecaRepository;
         this.usuarioService = usuarioService;
+        this.bibliotecaLibroRepository = bibliotecaLibroRepository;
+        this.autorRepository = autorRepository;
+        this.paisRepository = paisRepository;
+        this.generoRepository = generoRepository;
     }
 
     public List<Libro> obtenerLibros() {
@@ -28,57 +46,64 @@ public class LibroService {
         return libroRepository.findById(id).orElse(null);
     }
 
-    public List<Libro> obtenerCatalogo(Long usuarioID) {
-        return libroRepository.findAll()
+    public List<BibliotecaLibro> obtenerCatalogo(Long bibliotecaID) {
+        return bibliotecaLibroRepository.findAll()
                 .stream()
-                .filter(libro -> libro.getUsuario().getId().equals(usuarioID))
+                .filter(catalogo -> catalogo.getBiblioteca().getId().equals(bibliotecaID))
                 .toList();
     }
 
     public Libro registrarLibro(RegistrarLibroRequest request) {
-        Usuario usuario = usuarioService.obtenerUsuarioPorID(request.getUsuarioID());
-        if (usuario == null) return null;
+        Biblioteca biblioteca = bibliotecaRepository.findById(request.getBibliotecaID())
+                .orElseThrow(() -> new RuntimeException("Biblioteca no existe."));
+        Autor autor = autorRepository.findById(request.getAutorID())
+                .orElseThrow(() -> new RuntimeException("Autor no existe."));
 
         Libro libro = new Libro(
-                request.getStock(),
+                autor,
+                request.getAnio(),
                 request.getPrecio(),
-                request.getAño(),
-                request.getGenero(),
-                request.getAutor(),
-                request.getDescripcion(),
-                request.getTitulo(),
-                usuario
+                request.getTitulo()
         );
 
-        return libroRepository.save(libro);
-    }
+        for (Long generoID : request.getGeneros()) {
+            Genero genero = generoRepository.findById(generoID)
+                    .orElseThrow(() -> new RuntimeException("Genero no encontrado."));
 
-    public Libro editarLibro(Long id, EditarLibroRequest request) {
-
-        Libro libro = libroRepository.findById(id).orElse(null);
-
-        if (libro == null) {
-            return null;
+            libro.getGeneros().add(genero);
         }
 
-        libro.setTitulo(request.getTitulo());
-        libro.setDescripcion(request.getDescripcion());
-        libro.setAutor(request.getAutor());
-        libro.setGenero(request.getGenero());
-        libro.setAño(request.getAño());
-        libro.setPrecio(request.getPrecio());
-        libro.setStock(request.getStock());
+        Libro libroGuardado = libroRepository.save(libro);
 
-        return libroRepository.save(libro);
+        BibliotecaLibro inventario = new BibliotecaLibro(
+                biblioteca,
+                libroGuardado,
+                request.getStock()
+        );
+
+        bibliotecaLibroRepository.save(inventario);
+
+        return libroGuardado;
+    }
+
+    public BibliotecaLibro editarLibro(Long id, EditarLibroRequest request) {
+        BibliotecaLibro inventario = bibliotecaLibroRepository
+                .findByBibliotecaIdAndLibroId(request.getBibliotecaID(), id)
+                .orElseThrow(() -> new RuntimeException("No autorizado."));
+
+        inventario.setStock(request.getStock());
+
+        return bibliotecaLibroRepository.save(inventario);
     }
 
     public boolean eliminarLibro(Long id) {
 
-        if (!libroRepository.existsById(id)) {
-            return false;
-        }
-
-        libroRepository.deleteById(id);
+//        if (!libroRepository.existsById(id)) {
+//            return false;
+//        }
+//
+//        libroRepository.deleteById(id);
+//        return true;
         return true;
     }
 }

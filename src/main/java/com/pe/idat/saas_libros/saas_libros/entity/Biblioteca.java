@@ -24,6 +24,9 @@ public class Biblioteca {
     @OneToOne(mappedBy = "biblioteca", cascade = CascadeType.ALL, orphanRemoval = true)
     private Usuario usuario;
 
+    @OneToMany(mappedBy = "biblioteca", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<BibliotecaLibro> libros = new ArrayList<>();
+
     public Biblioteca() {
 
     }

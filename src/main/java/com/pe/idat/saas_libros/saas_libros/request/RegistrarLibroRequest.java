@@ -1,21 +1,23 @@
 package com.pe.idat.saas_libros.saas_libros.request;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class RegistrarLibroRequest {
-    private Long usuarioID;
+    private Long bibliotecaID;
+    private Long autorID;
     private String titulo;
-    private String descripcion;
-    private String autor;
-    private String genero;
-    private String año;
+    private List<Long> generos = new ArrayList<>();
+    private String anio;
     private Double precio;
     private Integer stock;
 
-    public Long getUsuarioID() {
-        return usuarioID;
+    public Long getBibliotecaID() {
+        return bibliotecaID;
     }
 
-    public void setUsuarioID(Long usuarioID) {
-        this.usuarioID = usuarioID;
+    public void setBibliotecaID(Long bibliotecaID) {
+        this.bibliotecaID = bibliotecaID;
     }
 
     public String getTitulo() {
@@ -26,36 +28,24 @@ public class RegistrarLibroRequest {
         this.titulo = titulo;
     }
 
-    public String getDescripcion() {
-        return descripcion;
+    public Long getAutorID() {
+        return autorID;
     }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
+    public void setAutorID(Long autorID) {
+        this.autorID = autorID;
     }
 
-    public String getAutor() {
-        return autor;
+    public List<Long> getGeneros() {
+        return generos;
     }
 
-    public void setAutor(String autor) {
-        this.autor = autor;
+    public String getAnio() {
+        return anio;
     }
 
-    public String getGenero() {
-        return genero;
-    }
-
-    public void setGenero(String genero) {
-        this.genero = genero;
-    }
-
-    public String getAño() {
-        return año;
-    }
-
-    public void setAño(String año) {
-        this.año = año;
+    public void setAnio(String anio) {
+        this.anio = anio;
     }
 
     public Double getPrecio() {

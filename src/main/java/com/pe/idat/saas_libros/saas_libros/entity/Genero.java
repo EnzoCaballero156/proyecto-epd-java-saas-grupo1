@@ -2,6 +2,9 @@ package com.pe.idat.saas_libros.saas_libros.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "GENERO")
 public class Genero {
@@ -11,6 +14,9 @@ public class Genero {
 
     @Column(name = "NOMBRE", nullable = false, unique = true, length = 100)
     private String nombre;
+
+    @ManyToMany(mappedBy = "generos")
+    private List<Libro> libros = new ArrayList<>();
 
     public Genero() {}
 

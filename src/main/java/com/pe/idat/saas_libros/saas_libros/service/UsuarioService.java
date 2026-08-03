@@ -31,35 +31,37 @@ public class UsuarioService {
 
     public Usuario autenticar(LoginRequest request) {
 
-        Usuario usuario = usuarioRepository.findByEmail(request.getEmail()).orElse(null);
-
-        if(usuario == null){
-            return null;
-        }
-
-        if(usuario.getPassword().equals(request.getPassword())
-                && usuario.getPais().equals(request.getPais())){
-            return usuario;
-        }
+//        Usuario usuario = usuarioRepository.findByEmail(request.getEmail()).orElse(null);
+//
+//        if(usuario == null){
+//            return null;
+//        }
+//
+//        if(usuario.getPassword().equals(request.getPassword())
+//                && usuario.getPais().equals(request.getPais())){
+//            return usuario;
+//        }
 
         return null;
     }
 
-    public Usuario editarUsuario(Long id, EditarUsuarioRequest request) {
+    public boolean editarUsuario(Long id, EditarUsuarioRequest request) {
 
-        Usuario usuario = usuarioRepository.findById(id).orElse(null);
+//        Usuario usuario = usuarioRepository.findById(id).orElse(null);
+//
+//        if(usuario == null){
+//            return null;
+//        }
+//
+//        usuario.setNombre(request.getNombre());
+//        usuario.setEmail(request.getEmail());
+//        usuario.setContrasenia(request.getPassword());
+//        usuario.setPais(request.getPais());
+//        usuario.setTelefono(request.getTelefono());
 
-        if(usuario == null){
-            return null;
-        }
+//        return usuarioRepository.save(usuario);
 
-        usuario.setNombre(request.getNombre());
-        usuario.setEmail(request.getEmail());
-        usuario.setContrasenia(request.getPassword());
-        usuario.setPais(request.getPais());
-        usuario.setTelefono(request.getTelefono());
-
-        return usuarioRepository.save(usuario);
+        return true;
 
     }
 

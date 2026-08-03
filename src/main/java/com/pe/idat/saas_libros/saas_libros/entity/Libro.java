@@ -3,6 +3,9 @@ package com.pe.idat.saas_libros.saas_libros.entity;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "LIBRO")
 public class Libro {
@@ -23,6 +26,16 @@ public class Libro {
 
     @Column(name = "TITULO", nullable = false, length = 150)
     private String titulo;
+
+    @OneToMany(mappedBy = "libro", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<BibliotecaLibro> bibliotecas = new ArrayList<>();
+
+    @ManyToMany
+    @JoinTable(
+            joinColumns = @JoinColumn(name = "LIBRO_ID"),
+            inverseJoinColumns = @JoinColumn(name = "GENERO_ID")
+    )
+    private List<Genero> generos = new ArrayList<>();
 
     public Libro() {}
 
@@ -71,5 +84,13 @@ public class Libro {
 
     public void setTitulo(String titulo) {
         this.titulo = titulo;
+    }
+
+    public List<BibliotecaLibro> getBibliotecas() {
+        return bibliotecas;
+    }
+
+    public List<Genero> getGeneros() {
+        return generos;
     }
 }
