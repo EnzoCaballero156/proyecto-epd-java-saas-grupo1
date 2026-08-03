@@ -14,27 +14,21 @@ public class LibroService {
 
     private final LibroRepository libroRepository;
     private final BibliotecaRepository bibliotecaRepository;
-    private final UsuarioService usuarioService;
     private final BibliotecaLibroRepository bibliotecaLibroRepository;
     private final AutorRepository autorRepository;
-    private final PaisRepository paisRepository;
     private final GeneroRepository generoRepository;
 
     public LibroService(
             LibroRepository libroRepository,
             BibliotecaRepository bibliotecaRepository,
-            UsuarioService usuarioService,
             BibliotecaLibroRepository bibliotecaLibroRepository,
             AutorRepository autorRepository,
-            PaisRepository paisRepository,
             GeneroRepository generoRepository
     ) {
         this.libroRepository = libroRepository;
         this.bibliotecaRepository = bibliotecaRepository;
-        this.usuarioService = usuarioService;
         this.bibliotecaLibroRepository = bibliotecaLibroRepository;
         this.autorRepository = autorRepository;
-        this.paisRepository = paisRepository;
         this.generoRepository = generoRepository;
     }
 
@@ -82,7 +76,6 @@ public class LibroService {
         );
 
         bibliotecaLibroRepository.save(inventario);
-
         return libroGuardado;
     }
 
@@ -96,14 +89,12 @@ public class LibroService {
         return bibliotecaLibroRepository.save(inventario);
     }
 
-    public boolean eliminarLibro(Long id) {
+    public boolean eliminarLibro(Long id, Long bibliotecaID) {
+        BibliotecaLibro inventario = bibliotecaLibroRepository
+                .findByBibliotecaIdAndLibroId(bibliotecaID, id)
+                .orElseThrow(() -> new RuntimeException("No autorizado."));
 
-//        if (!libroRepository.existsById(id)) {
-//            return false;
-//        }
-//
-//        libroRepository.deleteById(id);
-//        return true;
+        bibliotecaLibroRepository.delete(inventario);
         return true;
     }
 }

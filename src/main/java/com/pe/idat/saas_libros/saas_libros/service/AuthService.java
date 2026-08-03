@@ -20,20 +20,21 @@ public class AuthService {
 
     public Usuario autenticar(LoginRequest request) {
 
-        Persona persona = personaRepository.findByEmail(request.getEmail()).orElse(null);
+        Persona persona = personaRepository.findByEmail(request.getEmail())
+                .orElseThrow(() -> new RuntimeException("Credenciales incorrectas."));
 
-        if (persona == null) {
+        Usuario usuario = persona.getUsuario();
+        Pais pais = persona.getUbicacion().getDistrito().getDepartamento().getPais();
+
+        if (!usuario.getContrasenia().equals(request.getPassword())
+                || !pais.getNombre().equals(request.getPais())){
             return null;
         }
 
-        Usuario usuario = persona.getUsuario();
-        Pais paisUsuario = persona.getUbicacion().getDistrito().getDepartamento().getPais();
+        return usuario;
+    }
 
-        if(usuario.getContrasenia().equals(request.getPassword())
-                && paisUsuario.getNombre().equals(request.getPais())){
-            return usuario;
-        }
-
+    public Usuario registrar() {
         return null;
     }
 }
