@@ -36,4 +36,9 @@ public class PersonaService {
         Persona persona = new Persona(ubicacion, email, nombre, telefono, dni);
         return personaRepository.save(persona);
     }
+
+    public boolean eliminarPersona(Persona persona) {
+        personaRepository.delete(persona);
+        return true;
+    }
 }

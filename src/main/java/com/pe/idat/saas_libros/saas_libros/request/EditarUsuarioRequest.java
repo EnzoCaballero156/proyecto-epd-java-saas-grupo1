@@ -1,18 +1,17 @@
 package com.pe.idat.saas_libros.saas_libros.request;
 
 public class EditarUsuarioRequest {
-    private String nombre;
+    private String nombreBiblioteca;
     private String email;
     private String password;
-    private String pais;
     private String telefono;
 
-    public String getNombre() {
-        return nombre;
+    public String getNombreBiblioteca() {
+        return nombreBiblioteca;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setNombreBiblioteca(String nombreBiblioteca) {
+        this.nombreBiblioteca = nombreBiblioteca;
     }
 
     public String getEmail() {
@@ -29,14 +28,6 @@ public class EditarUsuarioRequest {
 
     public void setPassword(String password) {
         this.password = password;
-    }
-
-    public String getPais() {
-        return pais;
-    }
-
-    public void setPais(String pais) {
-        this.pais = pais;
     }
 
     public String getTelefono() {

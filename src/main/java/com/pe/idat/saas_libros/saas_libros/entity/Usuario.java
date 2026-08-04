@@ -11,12 +11,12 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.REMOVE)
     @JoinColumn(name = "PERSONA_ID")
     @JsonBackReference
     private Persona persona;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.REMOVE)
     @JoinColumn(name = "BIBLIOTECA_ID")
     @JsonBackReference
     private Biblioteca biblioteca;

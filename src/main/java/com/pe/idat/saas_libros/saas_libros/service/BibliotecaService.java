@@ -31,4 +31,9 @@ public class BibliotecaService {
         Biblioteca biblioteca = new Biblioteca(nombre, razonSocial, telefono);
         return bibliotecaRepository.save(biblioteca);
     }
+
+    public boolean eliminarBiblioteca(Biblioteca biblioteca) {
+        bibliotecaRepository.delete(biblioteca);
+        return true;
+    }
 }

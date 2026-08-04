@@ -30,6 +30,10 @@ public class Ubicacion {
     @OneToMany(mappedBy = "ubicacion", cascade = CascadeType.ALL)
     private List<Persona> personas = new ArrayList<>();
 
+    public Ubicacion() {
+
+    }
+
     public Ubicacion(Pais pais, String departamento, String distrito, String referencias) {
         this.pais = pais;
         this.departamento = departamento;

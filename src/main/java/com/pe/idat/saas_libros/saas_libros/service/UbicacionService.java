@@ -28,4 +28,9 @@ public class UbicacionService {
         Ubicacion ubicacion = new Ubicacion(pais, departamento, distrito, referencias);
         return ubicacionRepository.save(ubicacion);
     }
+
+    public boolean eliminarUbicacion(Ubicacion ubicacion) {
+        ubicacionRepository.delete(ubicacion);
+        return true;
+    }
 }

@@ -2,7 +2,7 @@ package com.pe.idat.saas_libros.saas_libros.service;
 
 import com.pe.idat.saas_libros.saas_libros.entity.Pais;
 import com.pe.idat.saas_libros.saas_libros.repository.PaisRepository;
-import org.jvnet.hk2.annotations.Service;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 

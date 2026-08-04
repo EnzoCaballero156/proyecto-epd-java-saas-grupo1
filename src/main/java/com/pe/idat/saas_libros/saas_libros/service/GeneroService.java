@@ -1,6 +1,7 @@
 package com.pe.idat.saas_libros.saas_libros.service;
 
 import com.pe.idat.saas_libros.saas_libros.entity.Genero;
+import com.pe.idat.saas_libros.saas_libros.entity.Libro;
 import com.pe.idat.saas_libros.saas_libros.repository.GeneroRepository;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +22,11 @@ public class GeneroService {
     public Genero obtenerGeneroPorID(Long id) {
         return generoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Genero no encontrado."));
+    }
+
+    public List<Libro> obtenerLibrosPorGeneroID(Long id) {
+        Genero genero = obtenerGeneroPorID(id);
+        return genero.getLibros();
     }
 
     public Genero crearGenero(String nombre) {

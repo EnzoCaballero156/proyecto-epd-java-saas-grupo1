@@ -39,4 +39,8 @@ public class Genero {
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
+
+    public List<Libro> getLibros() {
+        return libros;
+    }
 }
