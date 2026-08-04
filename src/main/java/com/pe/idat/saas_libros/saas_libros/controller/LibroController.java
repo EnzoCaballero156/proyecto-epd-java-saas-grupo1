@@ -1,6 +1,6 @@
 package com.pe.idat.saas_libros.saas_libros.controller;
 
-import com.pe.idat.saas_libros.saas_libros.request.EditarLibroRequest;
+import com.pe.idat.saas_libros.saas_libros.request.ActualizarStockRequest;
 import com.pe.idat.saas_libros.saas_libros.request.RegistrarLibroRequest;
 import com.pe.idat.saas_libros.saas_libros.service.LibroService;
 import org.springframework.http.ResponseEntity;
@@ -36,7 +36,7 @@ public class LibroController {
     }
 
     @PutMapping("/editar/{id}")
-    public ResponseEntity<Object> editarLibro(@PathVariable Long id, @RequestBody EditarLibroRequest request) {
+    public ResponseEntity<Object> editarLibro(@PathVariable Long id, @RequestBody ActualizarStockRequest request) {
         return ResponseEntity.ok(libroService.editarLibro(id, request));
     }
 

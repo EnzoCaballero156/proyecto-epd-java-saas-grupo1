@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface BibliotecaRepository extends JpaRepository<Biblioteca, Long> {
+    boolean existsByRazonSocial(String razonSocial);
 }

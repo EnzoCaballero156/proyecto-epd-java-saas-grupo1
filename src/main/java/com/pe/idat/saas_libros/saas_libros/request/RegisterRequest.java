@@ -12,7 +12,7 @@ public class RegisterRequest {
     private String distrito;
     private String referencias;
     private String email;
-    private String contraseña;
+    private String contrasenia;
 
     public String getNombreUsuario() {
         return nombreUsuario;
@@ -102,11 +102,11 @@ public class RegisterRequest {
         this.email = email;
     }
 
-    public String getContraseña() {
-        return contraseña;
+    public String getContrasenia() {
+        return contrasenia;
     }
 
-    public void setContraseña(String contraseña) {
-        this.contraseña = contraseña;
+    public void setContrasenia(String contrasenia) {
+        this.contrasenia = contrasenia;
     }
 }

@@ -23,4 +23,12 @@ public class BibliotecaService {
         return bibliotecaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Biblioteca no encontrada."));
     }
+
+    public Biblioteca registrarBiblioteca(String nombre, String razonSocial, String telefono) {
+        if (bibliotecaRepository.existsByRazonSocial(razonSocial)) {
+            throw new RuntimeException("Ya existe una biblioteca con la misma razón social.");
+        }
+        Biblioteca biblioteca = new Biblioteca(nombre, razonSocial, telefono);
+        return bibliotecaRepository.save(biblioteca);
+    }
 }

@@ -1,12 +1,10 @@
 package com.pe.idat.saas_libros.saas_libros.request;
 
-import java.util.List;
-
-public class EditarLibroRequest {
+public class ActualizarStockRequest {
     private Long bibliotecaID;
     private Integer stock;
 
-    public EditarLibroRequest(Integer stock, Long bibliotecaID) {
+    public ActualizarStockRequest(Integer stock, Long bibliotecaID) {
         this.bibliotecaID = bibliotecaID;
         this.stock = stock;
     }

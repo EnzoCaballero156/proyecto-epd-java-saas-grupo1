@@ -29,22 +29,6 @@ public class UsuarioService {
         return usuarioRepository.save(usuario);
     }
 
-    public Usuario autenticar(LoginRequest request) {
-
-//        Usuario usuario = usuarioRepository.findByEmail(request.getEmail()).orElse(null);
-//
-//        if(usuario == null){
-//            return null;
-//        }
-//
-//        if(usuario.getPassword().equals(request.getPassword())
-//                && usuario.getPais().equals(request.getPais())){
-//            return usuario;
-//        }
-
-        return null;
-    }
-
     public boolean editarUsuario(Long id, EditarUsuarioRequest request) {
 
 //        Usuario usuario = usuarioRepository.findById(id).orElse(null);
