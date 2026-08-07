@@ -1,3 +1,9 @@
+application:
+  security:
+    jwt:
+      secret-key: mh8v1Nz2EwyGcqnR54kuCmM81LXL6GtkfRkNlokYgXg=
+      expiration: 3600000
+
 spring:
   application:
     name: saas-libros
