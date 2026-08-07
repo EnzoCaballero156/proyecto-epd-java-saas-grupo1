@@ -1,5 +1,6 @@
 package com.pe.idat.saas_libros.saas_libros.modules.autor;
 
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,8 +14,12 @@ public class AutorController {
     }
 
     @GetMapping
-    public ResponseEntity<Object> obtenerAutores() {
-        return ResponseEntity.ok(autorService.obtenerAutores());
+    public ResponseEntity<Page<Autor>> obtenerAutores(
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "10") int tamanio
+    ) {
+        Page<Autor> autores = autorService.obtenerAutores(pagina, tamanio);
+        return ResponseEntity.ok(autores);
     }
 
     @GetMapping("/{id}")

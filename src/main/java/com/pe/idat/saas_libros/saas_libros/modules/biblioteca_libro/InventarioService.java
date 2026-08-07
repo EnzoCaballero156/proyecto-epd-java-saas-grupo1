@@ -6,6 +6,10 @@ import com.pe.idat.saas_libros.saas_libros.modules.libro.Libro;
 import com.pe.idat.saas_libros.saas_libros.modules.libro.ActualizarStockRequest;
 import com.pe.idat.saas_libros.saas_libros.modules.libro.RegistrarLibroRequest;
 import com.pe.idat.saas_libros.saas_libros.modules.libro.LibroService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -26,11 +30,13 @@ public class InventarioService {
         this.libroService = libroService;
     }
 
-    public List<BibliotecaLibro> obtenerInventarioPorBibliotecaID(Long bibliotecaID) {
-        return bibliotecaLibroRepository.findByBibliotecaId(bibliotecaID);
+    public Page<BibliotecaLibro> obtenerInventarioPorBibliotecaID(Long bibliotecaID, int pagina, int tamanio) {
+        Pageable p = PageRequest.of(pagina, tamanio,
+                Sort.by("libro.titulo").ascending());
+        return bibliotecaLibroRepository.findByBibliotecaId(bibliotecaID, p);
     }
 
-    public BibliotecaLibro obtenerRegistroPorBibliotecaIdYLibroId(Long bibliotecaID, Long libroID) {
+    public BibliotecaLibro obtenerRegistroPorBibliotecaIDYLibroID(Long bibliotecaID, Long libroID) {
         return bibliotecaLibroRepository
                 .findByBibliotecaIdAndLibroId(bibliotecaID, libroID)
                 .orElseThrow(() -> new RuntimeException("No autorizado."));
@@ -54,13 +60,13 @@ public class InventarioService {
     }
 
     public BibliotecaLibro actualizarStock(Long libroID, Long bibliotecaID, ActualizarStockRequest request) {
-        BibliotecaLibro inventario = obtenerRegistroPorBibliotecaIdYLibroId(bibliotecaID, libroID);
+        BibliotecaLibro inventario = obtenerRegistroPorBibliotecaIDYLibroID(bibliotecaID, libroID);
         inventario.setStock(request.stock());
         return bibliotecaLibroRepository.save(inventario);
     }
 
     public boolean eliminarLibro(Long libroID, Long bibliotecaID) {
-        BibliotecaLibro inventario = obtenerRegistroPorBibliotecaIdYLibroId(bibliotecaID, libroID);
+        BibliotecaLibro inventario = obtenerRegistroPorBibliotecaIDYLibroID(bibliotecaID, libroID);
         bibliotecaLibroRepository.delete(inventario);
         return true;
     }

@@ -1,7 +1,10 @@
 package com.pe.idat.saas_libros.saas_libros.modules.libro;
 
+import com.pe.idat.saas_libros.saas_libros.modules.biblioteca_libro.BibliotecaLibro;
 import com.pe.idat.saas_libros.saas_libros.modules.biblioteca_libro.InventarioService;
 import jakarta.servlet.http.HttpServletRequest;
+import org.apache.tomcat.util.http.ResponseUtil;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,9 +30,14 @@ public class LibroController {
     }
 
     @GetMapping("/inventario")
-    public ResponseEntity<Object> obtenerInventario(HttpServletRequest httpRequest) {
+    public ResponseEntity<Page<BibliotecaLibro>> obtenerInventario(
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "10") int tamanio,
+            HttpServletRequest httpRequest
+    ) {
         Long bibliotecaID = (Long) httpRequest.getAttribute("bibliotecaID");
-        return ResponseEntity.ok(inventarioService.obtenerInventarioPorBibliotecaID(bibliotecaID));
+        Page<BibliotecaLibro> inventario = inventarioService.obtenerInventarioPorBibliotecaID(bibliotecaID, pagina, tamanio);
+        return ResponseEntity.ok(inventario);
     }
 
     @PostMapping("/publicar")

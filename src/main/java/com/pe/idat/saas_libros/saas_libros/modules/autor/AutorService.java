@@ -2,6 +2,10 @@ package com.pe.idat.saas_libros.saas_libros.modules.autor;
 
 import com.pe.idat.saas_libros.saas_libros.modules.pais.Pais;
 import com.pe.idat.saas_libros.saas_libros.modules.pais.PaisService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,8 +23,10 @@ public class AutorService {
         this.paisService = paisService;
     }
 
-    public List<Autor> obtenerAutores() {
-        return autorRepository.findAll();
+    public Page<Autor> obtenerAutores(int pagina, int tamanio) {
+        Pageable p = PageRequest.of(pagina, tamanio,
+                Sort.by("nombre").ascending());
+        return autorRepository.findAll(p);
     }
 
     public Autor obtenerAutorPorID(Long id) {

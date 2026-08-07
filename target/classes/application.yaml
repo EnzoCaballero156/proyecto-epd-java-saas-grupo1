@@ -1,7 +1,7 @@
 application:
   security:
     jwt:
-      secret-key: mh8v1Nz2EwyGcqnR54kuCmM81LXL6GtkfRkNlokYgXg=
+      secret-key: e6gXNWTcRadQXdSYyA1SU83iXyP7nUzk6TI1gQ2qqMd
       expiration: 3600000
 
 spring:
@@ -10,7 +10,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/bd_saas_libros
     username: root
-    password: Zetita12$
+    password: 123456
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
