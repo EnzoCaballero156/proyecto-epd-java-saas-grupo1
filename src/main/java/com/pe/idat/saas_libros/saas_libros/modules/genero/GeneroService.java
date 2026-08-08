@@ -1,7 +1,9 @@
 package com.pe.idat.saas_libros.saas_libros.modules.genero;
 
-import com.pe.idat.saas_libros.saas_libros.modules.libro.Libro;
+import com.pe.idat.saas_libros.saas_libros.modules.genero.dto.GeneroResponse;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -19,19 +21,13 @@ public class GeneroService {
 
     public Genero obtenerGeneroPorID(Long id) {
         return generoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Genero no encontrado."));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Genero no encontrado."));
     }
 
-    public List<Libro> obtenerLibrosPorGeneroID(Long id) {
-        Genero genero = obtenerGeneroPorID(id);
-        return genero.getLibros();
-    }
-
-    public Genero crearGenero(String nombre) {
-        if (generoRepository.existsByNombre(nombre)) {
-            throw new RuntimeException("El género ya existe.");
-        }
-        Genero genero = new Genero(nombre);
-        return generoRepository.save(genero);
+    public GeneroResponse formatResponse(Genero genero) {
+        return new GeneroResponse(
+                genero.getId(),
+                genero.getNombre()
+        );
     }
 }

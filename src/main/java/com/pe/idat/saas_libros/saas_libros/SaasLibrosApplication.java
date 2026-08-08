@@ -1,5 +1,6 @@
 package com.pe.idat.saas_libros.saas_libros;
 
+import io.github.cdimascio.dotenv.Dotenv;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -7,7 +8,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class SaasLibrosApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(SaasLibrosApplication.class, args);
+        Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
+        dotenv.entries().forEach(e -> System.setProperty(e.getKey(), e.getValue()));
+        SpringApplication.run(SaasLibrosApplication.class, args);
 	}
 
 }

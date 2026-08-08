@@ -35,9 +35,9 @@ Ante este escenario, se determina la necesidad imperativa de diseñar e implemen
 CREATE DATABASE bd_saas_libros;
 USE bd_saas_libros;
 ```
-4. Clonar el repositorio de GitHub, desde el último branch (feature/version5).
+4. Clonar el repositorio de GitHub, desde el último branch (feature/version10).
 ```bash
-git clone -b feature/version5 --single-branch https://github.com/EnzoCaballero156/proyecto-epd-java-saas-grupo1.git
+git clone -b feature/version10 --single-branch https://github.com/EnzoCaballero156/proyecto-epd-java-saas-grupo1.git
 ```
 5. Entrar a la carpeta creada e ingresar a `src/main/resources`.
 6. Editar el archivo `application.yaml`: 

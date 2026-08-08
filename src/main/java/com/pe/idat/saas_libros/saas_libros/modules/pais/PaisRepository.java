@@ -8,6 +8,4 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface PaisRepository extends JpaRepository<Pais, Long> {
     Page<Pais> findAll(Pageable pageable);
-    Pais findByNombre(String nombre);
-    boolean existsByNombre(String nombre);
 }

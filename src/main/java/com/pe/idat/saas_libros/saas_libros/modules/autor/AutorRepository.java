@@ -8,6 +8,4 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface AutorRepository extends JpaRepository<Autor, Long> {
     Page<Autor> findAll(Pageable pageable);
-    Autor findByNombre(String nombre);
-    boolean existsByNombre(String nombre);
 }

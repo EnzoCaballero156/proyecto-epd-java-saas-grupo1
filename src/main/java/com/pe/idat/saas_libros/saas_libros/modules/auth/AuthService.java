@@ -15,8 +15,10 @@ import com.pe.idat.saas_libros.saas_libros.modules.ubicacion.UbicacionService;
 import com.pe.idat.saas_libros.saas_libros.modules.usuario.Usuario;
 import com.pe.idat.saas_libros.saas_libros.modules.usuario.UsuarioRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class AuthService {
@@ -50,12 +52,11 @@ public class AuthService {
         Persona persona = personaService.obtenerPersonaPorEmail(request.email());
 
         Usuario usuario = persona.getUsuario();
-
         Pais pais = persona.getUbicacion().getPais();
 
         if (!encoder.matches(request.contrasenia(), usuario.getContrasenia())
                 || !pais.getNombre().equals(request.pais())){
-            throw new RuntimeException("Credenciales incorrectas.");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Credenciales incorrectas.");
         }
 
         String token = tokenService.generarToken(usuario);

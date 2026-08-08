@@ -1,25 +1,20 @@
 package com.pe.idat.saas_libros.saas_libros.modules.autor;
 
-import com.pe.idat.saas_libros.saas_libros.modules.autor.dto.RegistrarAutorRequest;
-import com.pe.idat.saas_libros.saas_libros.modules.pais.Pais;
-import com.pe.idat.saas_libros.saas_libros.modules.pais.PaisService;
+import com.pe.idat.saas_libros.saas_libros.modules.autor.dto.AutorResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class AutorService {
     private final AutorRepository autorRepository;
-    private final PaisService paisService;
 
-    public AutorService(
-            AutorRepository autorRepository,
-            PaisService paisService
-    ) {
+    public AutorService(AutorRepository autorRepository) {
         this.autorRepository = autorRepository;
-        this.paisService = paisService;
     }
 
     public Page<Autor> obtenerAutores(int pagina, int tamanio) {
@@ -30,19 +25,16 @@ public class AutorService {
 
     public Autor obtenerAutorPorID(Long id) {
         return autorRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Autor no encontrado."));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Autor no encontrado."));
     }
 
-    public Autor registrarAutor(RegistrarAutorRequest request) {
-        Pais pais = paisService.obtenerPaisPorID(request.paisID());
-
-        Autor autor = new Autor(
-                pais,
-                request.nombre(),
-                request.apellido(),
-                request.fechaNacimiento()
+    public AutorResponse formatResponse(Autor autor) {
+        return new AutorResponse(
+                autor.getId(),
+                autor.getNombre(),
+                autor.getApellido(),
+                autor.getFechaNacimiento(),
+                autor.getPais().getNombre()
         );
-
-        return autorRepository.save(autor);
     }
 }

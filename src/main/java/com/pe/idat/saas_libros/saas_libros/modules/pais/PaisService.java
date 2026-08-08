@@ -1,13 +1,13 @@
 package com.pe.idat.saas_libros.saas_libros.modules.pais;
 
-import com.pe.idat.saas_libros.saas_libros.modules.autor.Autor;
+import com.pe.idat.saas_libros.saas_libros.modules.pais.dto.PaisResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class PaisService {
@@ -25,6 +25,13 @@ public class PaisService {
 
     public Pais obtenerPaisPorID(Long id) {
         return paisRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("El país no existe."));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "País no encontrado."));
+    }
+
+    public PaisResponse formatResponse(Pais pais) {
+        return new PaisResponse(
+                pais.getId(),
+                pais.getNombre()
+        );
     }
 }

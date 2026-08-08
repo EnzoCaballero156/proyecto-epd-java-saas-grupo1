@@ -25,15 +25,6 @@ public class LibroService {
         this.generoService = generoService;
     }
 
-    public List<Libro> obtenerLibros() {
-        return libroRepository.findAll();
-    }
-
-    public Libro obtenerLibroPorID(Long id) {
-        return libroRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Libro no encontrado."));
-    }
-
     public Libro crearLibro(Long autorID, String anio, Double precio, String titulo, List<Long> generos) {
         Autor autor = autorService.obtenerAutorPorID(autorID);
         Libro libro = new Libro(autor, anio, precio, titulo);
