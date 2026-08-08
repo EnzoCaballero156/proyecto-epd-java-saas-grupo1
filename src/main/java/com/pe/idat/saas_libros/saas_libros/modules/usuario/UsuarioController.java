@@ -1,5 +1,6 @@
 package com.pe.idat.saas_libros.saas_libros.modules.usuario;
 
+import com.pe.idat.saas_libros.saas_libros.modules.usuario.dto.EditarUsuarioRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

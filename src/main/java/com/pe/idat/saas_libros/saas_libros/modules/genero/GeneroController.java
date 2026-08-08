@@ -1,5 +1,6 @@
 package com.pe.idat.saas_libros.saas_libros.modules.genero;
 
+import com.pe.idat.saas_libros.saas_libros.modules.genero.dto.NombreRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

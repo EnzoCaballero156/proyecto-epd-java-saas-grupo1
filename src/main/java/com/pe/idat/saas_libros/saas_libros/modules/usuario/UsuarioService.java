@@ -1,5 +1,6 @@
 package com.pe.idat.saas_libros.saas_libros.modules.usuario;
 
+import com.pe.idat.saas_libros.saas_libros.modules.usuario.dto.EditarUsuarioRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -28,7 +29,7 @@ public class UsuarioService {
         usuario.getBiblioteca().setNombre(request.nombreBiblioteca());
         usuario.getPersona().setEmail(request.email());
         usuario.getPersona().setTelefono(request.telefono());
-        usuario.setContrasenia(request.password());
+        usuario.setContrasenia(request.contrasenia());
 
         usuarioRepository.save(usuario);
         return true;

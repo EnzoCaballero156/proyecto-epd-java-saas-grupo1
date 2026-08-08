@@ -1,5 +1,6 @@
 package com.pe.idat.saas_libros.saas_libros.modules.autor;
 
+import com.pe.idat.saas_libros.saas_libros.modules.autor.dto.RegistrarAutorRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

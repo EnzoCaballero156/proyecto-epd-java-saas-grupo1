@@ -1,5 +1,6 @@
 package com.pe.idat.saas_libros.saas_libros.modules.autor;
 
+import com.pe.idat.saas_libros.saas_libros.modules.autor.dto.RegistrarAutorRequest;
 import com.pe.idat.saas_libros.saas_libros.modules.pais.Pais;
 import com.pe.idat.saas_libros.saas_libros.modules.pais.PaisService;
 import org.springframework.data.domain.Page;
@@ -7,8 +8,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class AutorService {

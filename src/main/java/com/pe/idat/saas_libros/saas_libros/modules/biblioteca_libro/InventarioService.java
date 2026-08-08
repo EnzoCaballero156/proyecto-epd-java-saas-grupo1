@@ -2,17 +2,15 @@ package com.pe.idat.saas_libros.saas_libros.modules.biblioteca_libro;
 
 import com.pe.idat.saas_libros.saas_libros.modules.biblioteca.Biblioteca;
 import com.pe.idat.saas_libros.saas_libros.modules.biblioteca.BibliotecaService;
+import com.pe.idat.saas_libros.saas_libros.modules.biblioteca_libro.dto.ActualizarStockRequest;
+import com.pe.idat.saas_libros.saas_libros.modules.biblioteca_libro.dto.RegistrarLibroRequest;
 import com.pe.idat.saas_libros.saas_libros.modules.libro.Libro;
-import com.pe.idat.saas_libros.saas_libros.modules.libro.ActualizarStockRequest;
-import com.pe.idat.saas_libros.saas_libros.modules.libro.RegistrarLibroRequest;
 import com.pe.idat.saas_libros.saas_libros.modules.libro.LibroService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class InventarioService {
