@@ -45,6 +45,12 @@ git clone -b feature/version10 --single-branch https://github.com/EnzoCaballero1
 - En password, se ingresa la contraseña del servidor creado en MySQL. 
 - El archivo debe quedar de esta forma:
 ```yaml
+application:
+  security:
+    jwt:
+      secret-key: ${JWT_SECRET_KEY}
+      expiration: 3600000
+      
 spring:
   application:
     name: saas-libros
@@ -62,7 +68,7 @@ spring:
 7. Ejecutar `SaasLibrosApplication.java` para activar el servidor y realizar las pruebas en Postman.
 
 # Ejemplos de petición
-## Registro de usuario (biblioteca)
+## Registro de usuario
 **Método:** POST
 
 **Ruta:** http://localhost:8080/auth/register
@@ -70,56 +76,55 @@ spring:
 **Cuerpo:**
 ```json
 {
-  "nombre": "Empresa 1",
-  "email": "empresa1@gmail.com",
-  "password": "empresa1",
-  "pais": "Perú",
-  "telefono": "912345678"
+  "nombreUsuario": "Adrián Pérez",
+  "telefonoUsuario": "912345678",
+  "dni": "01234567",
+  "nombreBiblioteca": "Biblioteca 1",
+  "razonSocial": "Biblioteca 1 S.A.C.",
+  "telefonoBiblioteca": "987654321",
+  "paisID": 24,
+  "departamento": "Lima",
+  "distrito": "Villa María del Triunfo",
+  "referencias": "Calle 2",
+  "email": "biblioteca1@gmail.com",
+  "contrasenia": "123456abcdef"
 }
 ```
 
 **RESPUESTA:**
 ```json
 {
-    "id": 1,
-    "nombre": "Empresa 1",
-    "email": "empresa1@gmail.com",
-    "password": "empresa1",
-    "pais": "Perú",
-    "telefono": "912345678",
-    "catalogo": []
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6..."
 }
 ```
 
 ## Registrar libro
 **Método:** POST
 
-**Ruta:** http://localhost:8080/libros/publicar
+**Ruta:** http://localhost:8080/inventario/registrar-libro
+
+**Headers:** Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...
 
 **Cuerpo:**
 ```json
 {
-  "usuarioID": 1,
-  "titulo": "Libro 1",
-  "descripcion": "Descripción de Libro 1",
-  "autor": "Autor de Libro 1",
-  "genero": "Comedia",
-  "año": "2026",
+  "autorID": 7,
+  "titulo": "Don Quijote de la Mancha",
+  "generos": [3, 6],
+  "anio": "1605",
   "precio": 70.50,
-  "stock": 250
+  "stock": 120
 }
 ```
 
 **RESPUESTA:**
 ```json
 {
-  "id": 1,
-  "titulo": "Libro 1",
-  "descripcion": "Descripción de Libro 1",
-  "autor": "Autor de Libro 1",
-  "genero": "Comedia",
-  "año": "2026",
-  "precio": 70.5,
-  "stock": 250
+    "titulo": "Don Quijote de la Mancha",
+    "anio": "1605",
+    "generos": ["Novela", "Entretenimiento"],
+    "autor": "Miguel de Cervantes",
+    "precio": 70.5,
+    "stock": 120
 }
 ```
